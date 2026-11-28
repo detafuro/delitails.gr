@@ -261,11 +261,17 @@
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 @forelse($stores as $s)
                     <div class="brush-card bg-bone p-5 text-ink">
-                        <div class="text-xs font-bold uppercase tracking-widest text-fire">{{ $s->city }}</div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-fire">{{ $s->isEshop() ? __('Eshop') : $s->city }}</div>
                         <h3 class="mt-1 font-display text-xl font-extrabold uppercase">{{ $s->name }}</h3>
-                        <p class="mt-2 text-sm text-ink/70">{{ $s->address }}</p>
-                        @if($s->phone)<p class="mt-1 text-sm">{{ $s->phone }}</p>@endif
-                        @if($s->map_link)
+                        @if($s->isEshop())
+                            <p class="mt-2 text-sm text-ink/70">{{ __('Order online, delivered to your door.') }}</p>
+                        @else
+                            <p class="mt-2 text-sm text-ink/70">{{ $s->address }}</p>
+                            @if($s->phone)<p class="mt-1 text-sm">{{ $s->phone }}</p>@endif
+                        @endif
+                        @if($s->website)
+                            <a href="{{ $s->website }}" target="_blank" rel="noopener" class="mt-3 inline-block text-xs font-bold uppercase tracking-widest text-fire hover:text-ink">{{ __('Visit website') }} →</a>
+                        @elseif($s->map_link)
                             <a href="{{ $s->map_link }}" target="_blank" rel="noopener" class="mt-3 inline-block text-xs font-bold uppercase tracking-widest text-fire hover:text-ink">{{ __('View on map') }} →</a>
                         @endif
                     </div>
